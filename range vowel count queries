@@ -1,0 +1,25 @@
+
+int mapp[100002];
+string vowels = "aeiou";
+
+class Solution {
+  public:
+    vector<int> countVowels(string &s, vector<vector<int> >& queries) {
+        // code here
+        mapp[0] = 0;
+        
+        for (int i = 0; i < int(s.size()); i++)
+        {
+            mapp[i + 1] = mapp[i] + (vowels.find(s[i]) != string::npos);
+        }
+        
+        vector<int> ans;
+        
+        for (auto &q : queries)
+        {
+            ans.push_back(mapp[q[1] + 1] - mapp[q[0]]);
+        }
+        
+        return ans;
+    }
+};
