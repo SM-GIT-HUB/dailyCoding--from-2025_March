@@ -1,0 +1,33 @@
+
+bitset<100005> visited;
+
+class Solution {
+  public:
+    int dfs(int u, int des, vector<vector<int> >& adj)
+    {
+        visited[u] = 1;
+        
+        if (visited[des]) {
+            return 1;
+        }
+        
+        for (int v : adj[u])
+        {
+            if (!visited[v] && dfs(v, des, adj)) {
+                return 1;
+            }
+        }
+        
+        return 0;
+    }
+  
+    bool checkPath(vector<vector<int> >& adj, int u, int v) {
+        // code here
+        for (int i = 0; i < int(adj.size()); i++)
+        {
+            visited[i] = 0;
+        }
+        
+        return dfs(u, v, adj);
+    }
+};
