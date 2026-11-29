@@ -1,0 +1,48 @@
+bitset<100004> visited;
+
+class Solution {
+  public:
+    int minEdges(vector<vector<int> >& adj, int u, int v) {
+        // code here
+        int n = int(adj.size());
+        
+        for (int i = 0; i < n; i++)
+        {
+            visited[i] = 0;
+        }
+        
+        queue<int> q;
+        
+        q.push(u);
+        visited[u] = 1;
+        
+        int ver = 0;
+        
+        while (!q.empty() && !visited[v])
+        {
+            ++ver;
+            int size = int(q.size());
+            
+            while (size-- && !visited[v])
+            {
+                int curr = q.front();
+                q.pop();
+                
+                for (int adjNode : adj[curr])
+                {
+                    if (!visited[adjNode])
+                    {
+                        q.push(adjNode);
+                        visited[adjNode] = 1;
+                    }
+                }
+            }
+        }
+        
+        if (visited[v]) {
+            return ver;
+        }
+        
+        return -1;
+    }
+};
