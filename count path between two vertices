@@ -1,0 +1,55 @@
+class Solution {
+  public:
+    bitset<50005> visited;
+  
+    int dfs(int u, vector<int>& topo, vector<vector<int> >& adj)
+    {
+        visited[u] = 1;
+        
+        for (int v : adj[u])
+        {
+            if (!visited[v]) {
+                dfs(v, topo, adj);
+            }
+        }
+        
+        topo.push_back(u);
+    }
+  
+    int countPaths(vector<vector<int> >& adj, int u, int v) {
+        // code here
+        int mod = 1e9 + 7;
+        int n = int(adj.size());
+        
+        vector<int> topo;
+        topo.reserve(n);
+        
+        visited.reset();
+        vector<int64_t> dp(n);
+        
+        for (int i = 0; i < n; i++)
+        {
+            if (!visited[i]) {
+                dfs(i, topo, adj);
+            }
+        }
+        
+        reverse(topo.begin(), topo.end());
+        
+        dp[u] = 1;
+        
+        for (int cu : topo)
+        {
+            if (dp[cu] == 0) {
+                continue;
+            }
+            
+            for (int nv : adj[cu])
+            {
+                dp[nv] = (dp[cu] + dp[nv]) % mod;
+            }
+        }
+        
+        return dp[v];
+    }
+};
