@@ -1,0 +1,60 @@
+
+int flag = 1;
+int total[1005];
+bitset<5000005> prime;
+
+class Solution {
+public:
+    void calc()
+    {
+        flag = 0;
+        prime.set();
+        
+        for (int e = 1; e < 5000001; e++)
+        {
+            if (prime[e] == 0) {
+                continue;
+            }
+
+            int j = 2 * e + 1;
+
+            for (int ne = e + j; ne < 5000001; ne += j)
+            {
+                prime[ne] = 0;
+            }
+        }
+
+        prime[0] = 0;
+    }
+
+    int longestGoodSubsequence(vector<int>& nums) {
+        if (flag) {
+            calc();
+        }
+
+        int len = 1;
+        int n = int(nums.size());
+
+        fill(total, total + n, 1);
+
+        for (int i = 1; i < n; i++)
+        {
+            for (int j = 0; j < i; j++)
+            {
+                int ab = abs(nums[i] - nums[j]);
+
+                if (ab != 2 && !(ab & 1)) {
+                    continue;
+                }
+
+                if (ab == 2 || prime[ab >> 1]) {
+                    total[i] = max(total[i], 1 + total[j]);
+                }
+            }
+
+            len = max(len, total[i]);
+        }
+
+        return len;
+    }
+};
