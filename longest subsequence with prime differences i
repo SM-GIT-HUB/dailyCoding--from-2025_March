@@ -1,0 +1,8 @@
+class Solution {
+public:
+    int longestGoodSubsequence(vector<int>& nums) {
+        int n = int(nums.size());
+
+        return (n / 2) + (n & 1);
+    }
+};
