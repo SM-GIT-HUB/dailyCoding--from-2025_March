@@ -1,0 +1,25 @@
+class Solution {
+public:
+    bool isPrefixString(string s, vector<string>& words) {
+        int idx = 0;
+        int n = int(s.size());
+
+        for (string &str : words)
+        {
+            if (idx == n) {
+                return 1;
+            }
+
+            for (char ch : str)
+            {
+                if (idx == n || ch != s[idx]) {
+                    return 0;
+                }
+
+                idx++;
+            }
+        }
+
+        return (idx == n);
+    }
+};
